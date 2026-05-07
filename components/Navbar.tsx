@@ -25,7 +25,7 @@ const Navbar = () => {
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
         if (searchQuery.trim()) {
-            router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
+            router.push(`/movies?q=${encodeURIComponent(searchQuery)}`);
             setSearchOpen(false);
         }
     };
@@ -34,7 +34,6 @@ const Navbar = () => {
         { name: 'Home', href: '/', icon: Film },
         { name: 'Movies', href: '/movies', icon: PlayCircle },
         { name: 'Series', href: '/series', icon: Grid },
-        { name: 'Discover', href: '/search', icon: Compass },
     ];
 
     return (
@@ -56,8 +55,8 @@ const Navbar = () => {
                 >
                     {/* LEFT — LOGO */}
                     <Link href="/" className="flex items-center gap-3 z-20 shrink-0 group pl-2">
-                        <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary-red to-red-900 shadow-lg group-hover:scale-105 transition-transform duration-300">
-                            <Film size={20} className="text-white relative z-10" strokeWidth={2.5} />
+                        <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary-red to-red-900 shadow-lg group-hover:scale-110 transition-all duration-500">
+                            <Film size={22} className="text-white relative z-10" strokeWidth={2.5} />
                             <div className="absolute inset-0 bg-primary-red blur-lg opacity-40 group-hover:opacity-60 transition-opacity" />
                         </div>
                         <span className={`text-2xl brand-font font-extrabold tracking-tight ${scrolled ? 'text-white' : 'text-white drop-shadow-md'}`}>
@@ -73,7 +72,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className={`relative px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold transition-all duration-300 group overflow-hidden ${isActive ? 'text-white' : 'text-text-secondary hover:text-white'
+                                    className={`relative px-6 py-2.5 rounded-full flex items-center gap-3 text-base md:text-lg font-black transition-all duration-300 group overflow-hidden ${isActive ? 'text-white' : 'text-text-secondary hover:text-white'
                                         }`}
                                 >
                                     {isActive && (
@@ -84,7 +83,7 @@ const Navbar = () => {
                                         />
                                     )}
                                     <span className="relative z-10">{link.name}</span>
-                                    {isActive && <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary-red rounded-full shadow-[0_0_10px_#e50914]" />}
+                                    {isActive && <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-primary-red rounded-full shadow-[0_0_8px_rgba(229,9,20,0.8)]" />}
                                 </Link>
                             );
                         })}
@@ -92,48 +91,6 @@ const Navbar = () => {
 
                     {/* RIGHT — TOOLS */}
                     <div className="flex items-center gap-2 md:gap-4 z-20 shrink-0 pr-2">
-
-                        {/* SEARCH */}
-                        <div className="relative flex items-center">
-                            <AnimatePresence mode='wait'>
-                                {searchOpen ? (
-                                    <motion.form
-                                        initial={{ width: 0, opacity: 0 }}
-                                        animate={{ width: 200, opacity: 1 }}
-                                        exit={{ width: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3, ease: "circOut" }}
-                                        onSubmit={handleSearch}
-                                        className="relative flex items-center"
-                                    >
-                                        <input
-                                            value={searchQuery}
-                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                            placeholder="Search movies..."
-                                            className="w-full h-10 pl-10 pr-4 bg-white/5 border border-white/10 rounded-full text-sm text-white focus:outline-none focus:border-primary-red/50 focus:bg-white/10 transition-colors"
-                                            autoFocus
-                                            onBlur={() => !searchQuery && setSearchOpen(false)}
-                                        />
-                                        <Search size={16} className="absolute left-3.5 text-text-muted pointer-events-none" />
-                                        <button
-                                            type="button"
-                                            onClick={() => { setSearchOpen(false); setSearchQuery(''); }}
-                                            className="absolute right-2 p-1 text-text-muted hover:text-white"
-                                        >
-                                            <X size={14} />
-                                        </button>
-                                    </motion.form>
-                                ) : (
-                                    <motion.button
-                                        onClick={() => setSearchOpen(true)}
-                                        whileHover={{ scale: 1.1 }}
-                                        whileTap={{ scale: 0.9 }}
-                                        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors"
-                                    >
-                                        <Search size={22} strokeWidth={2} />
-                                    </motion.button>
-                                )}
-                            </AnimatePresence>
-                        </div>
 
                         {/* NOTIFICATION (Desktop) */}
                         <button className="hidden md:flex relative w-10 h-10 items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors group">
@@ -143,12 +100,10 @@ const Navbar = () => {
 
                         {/* PROFILE */}
                         <Link href="/watchlist" className="shrink-0 ml-1">
-                            <div className="w-9 h-9 md:w-10 md:h-10 rounded-full border border-white/20 p-0.5 hover:border-primary-red transition-colors overflow-hidden">
-                                <img
-                                    src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png"
-                                    alt="Profile"
-                                    className="w-full h-full rounded-full object-cover"
-                                />
+                            <div className="w-10 h-10 rounded-full border-2 border-white/10 p-0.5 hover:border-primary-red transition-all duration-300 overflow-hidden shadow-lg shadow-black/50 hover:scale-110 active:scale-95 group">
+                                <div className="w-full h-full rounded-full bg-gradient-to-tr from-gray-800 to-gray-700 flex items-center justify-center overflow-hidden">
+                                    <User size={20} className="text-white/40 group-hover:text-white group-hover:scale-110 transition-all duration-300" />
+                                </div>
                             </div>
                         </Link>
 
